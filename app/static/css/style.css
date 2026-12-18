@@ -1,0 +1,489 @@
+/* =====================================
+   Global Styles
+===================================== */
+
+body {
+
+    background-color: #f4f6f9;
+
+    font-family: Arial, sans-serif;
+}
+
+
+/* =====================================
+   Navbar
+===================================== */
+
+.navbar-brand {
+
+    font-size: 1.3rem;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* =====================================
+   Cards
+===================================== */
+
+.card {
+
+    border: none;
+
+    border-radius: 12px;
+
+    box-shadow: 0 2px 10px rgba(
+        0,
+        0,
+        0,
+        0.08
+    );
+}
+
+
+.card-title {
+
+    font-weight: 600;
+}
+
+
+/* =====================================
+   Buttons
+===================================== */
+
+.btn {
+
+    border-radius: 8px;
+}
+
+
+/* =====================================
+   Tables
+===================================== */
+
+.table {
+
+    background-color: white;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+
+.table thead {
+
+    background-color: #212529;
+
+    color: white;
+}
+
+
+/* =====================================
+   Status Badges
+===================================== */
+
+.badge {
+
+    padding: 8px 12px;
+
+    font-size: 0.85rem;
+}
+
+
+/* =====================================
+   Forms
+===================================== */
+
+.form-control {
+
+    border-radius: 8px;
+}
+
+
+.form-label {
+
+    font-weight: 500;
+}
+
+
+/* =====================================
+   Dashboard Cards
+===================================== */
+
+.dashboard-card {
+
+    text-align: center;
+
+    padding: 25px;
+}
+
+
+.dashboard-card h2 {
+
+    font-size: 2rem;
+
+    font-weight: bold;
+}
+
+
+/* =====================================
+   Candidate Card
+===================================== */
+
+.candidate-card {
+
+    transition: 0.3s;
+}
+
+
+.candidate-card:hover {
+
+    transform: translateY(-3px);
+}
+
+
+.empty-state {
+
+    background-color: white;
+
+    border: 1px solid #dbe4ee;
+
+    border-radius: 8px;
+
+    padding: 24px;
+
+    box-shadow: 0 2px 10px rgba(
+        0,
+        0,
+        0,
+        0.06
+    );
+}
+
+
+.empty-state h5 {
+
+    color: #111827;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+
+.empty-state p {
+
+    color: #6c757d;
+
+    margin-bottom: 0;
+}
+
+
+.empty-state-error {
+
+    border-color: #f1aeb5;
+}
+
+
+.password-card {
+
+    border-left: 4px solid #2563eb;
+}
+
+
+.password-feedback {
+
+    font-weight: 600;
+}
+
+
+/* =====================================
+   Result Section
+===================================== */
+
+.result-box {
+
+    background-color: white;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    box-shadow: 0 2px 10px rgba(
+        0,
+        0,
+        0,
+        0.08
+    );
+}
+
+
+.result-page .card {
+
+    border-radius: 8px;
+}
+
+
+.result-stat {
+
+    background-color: white;
+
+    border-radius: 8px;
+
+    padding: 18px;
+
+    min-height: 105px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    box-shadow: 0 2px 10px rgba(
+        0,
+        0,
+        0,
+        0.08
+    );
+}
+
+
+.result-stat span {
+
+    color: #6c757d;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+}
+
+
+.result-stat strong {
+
+    color: #111827;
+
+    font-size: 1.8rem;
+
+    line-height: 1;
+}
+
+
+.winner-panel {
+
+    background-color: #111827;
+
+    color: white;
+
+    border-radius: 8px;
+
+    padding: 24px;
+
+    min-height: 335px;
+
+    box-shadow: 0 2px 10px rgba(
+        0,
+        0,
+        0,
+        0.12
+    );
+}
+
+
+.winner-eyebrow {
+
+    color: #93c5fd;
+
+    font-size: 0.8rem;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    margin-bottom: 12px;
+}
+
+
+.winner-name {
+
+    font-size: 2rem;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+
+.winner-party {
+
+    display: inline-block;
+
+    background-color: rgba(
+        255,
+        255,
+        255,
+        0.12
+    );
+
+    border-radius: 999px;
+
+    padding: 6px 12px;
+
+    font-weight: 600;
+
+    margin-bottom: 20px;
+}
+
+
+.winner-metrics {
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+
+.winner-metrics div {
+
+    background-color: rgba(
+        255,
+        255,
+        255,
+        0.1
+    );
+
+    border-radius: 8px;
+
+    padding: 14px;
+}
+
+
+.winner-metrics span {
+
+    color: #d1d5db;
+
+    display: block;
+
+    font-size: 0.8rem;
+
+    margin-bottom: 4px;
+}
+
+
+.winner-metrics strong {
+
+    font-size: 1.5rem;
+}
+
+
+.winner-manifesto {
+
+    color: #e5e7eb;
+
+    margin-bottom: 0;
+}
+
+
+.result-chart-wrap {
+
+    height: 260px;
+
+    position: relative;
+}
+
+
+.rank-pill {
+
+    align-items: center;
+
+    background-color: #e9ecef;
+
+    border-radius: 999px;
+
+    display: inline-flex;
+
+    font-weight: 700;
+
+    height: 32px;
+
+    justify-content: center;
+
+    width: 32px;
+}
+
+
+.vote-share {
+
+    min-width: 170px;
+}
+
+
+.vote-share span {
+
+    display: block;
+
+    font-weight: 600;
+
+    margin-bottom: 6px;
+}
+
+
+.vote-share-track {
+
+    background-color: #e9ecef;
+
+    border-radius: 999px;
+
+    height: 8px;
+
+    overflow: hidden;
+}
+
+
+.vote-share-fill {
+
+    background-color: #2563eb;
+
+    border-radius: inherit;
+
+    height: 100%;
+}
+
+
+@media (max-width: 576px) {
+
+    .winner-name {
+
+        font-size: 1.5rem;
+    }
+
+
+    .result-chart-wrap {
+
+        height: 220px;
+    }
+}
+
+
+/* =====================================
+   Footer
+===================================== */
+
+.footer {
+
+    margin-top: 40px;
+
+    text-align: center;
+
+    color: gray;
+}

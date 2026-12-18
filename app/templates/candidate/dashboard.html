@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Candidate Dashboard
+{% endblock %}
+
+
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+    <div>
+
+        <h2 class="mb-1">
+            Candidate Dashboard
+        </h2>
+
+        <div class="text-muted" id="candidatePollTitle"></div>
+
+    </div>
+
+    <button
+        type="button"
+        class="btn btn-outline-danger"
+        id="candidateLogoutBtn"
+    >
+        <i class="bi bi-box-arrow-right"></i>
+        Logout
+    </button>
+
+</div>
+
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card h-100">
+
+            <h6 class="text-muted">
+                Votes
+            </h6>
+
+            <h2 id="candidateVoteCount">
+                0
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card h-100">
+
+            <h6 class="text-muted">
+                Vote Share
+            </h6>
+
+            <h2 id="candidateVoteShare">
+                0%
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card h-100">
+
+            <h6 class="text-muted">
+                Rank
+            </h6>
+
+            <h2 id="candidateRank">
+                -
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="row g-4">
+
+    <div class="col-lg-5">
+
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h5 class="card-title mb-3">
+                    Profile
+                </h5>
+
+                <form id="candidateProfileForm">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="candidateName"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Photo URL
+                        </label>
+
+                        <input
+                            type="url"
+                            id="candidatePhotoUrl"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Manifesto
+                        </label>
+
+                        <textarea
+                            id="candidateManifesto"
+                            class="form-control"
+                            rows="5"
+                        ></textarea>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-dark"
+                    >
+                        <i class="bi bi-save"></i>
+                        Save
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-7">
+
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h5 class="card-title mb-3">
+                    Poll
+                </h5>
+
+                <div id="candidatePollPanel"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/candidate_dashboard.js') }}"></script>
+
+{% endblock %}

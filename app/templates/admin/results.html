@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Poll Results
+{% endblock %}
+
+
+{% block content %}
+
+<div class="result-page">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+        <div>
+
+            <p class="text-uppercase text-muted small fw-semibold mb-1">
+                Admin Result Analysis
+            </p>
+
+            <h2 class="mb-1" id="pollTitle">
+                Poll Results
+            </h2>
+
+            <p class="text-muted mb-0" id="pollDescription">
+                Loading result information...
+            </p>
+
+        </div>
+
+
+        <a
+            href="javascript:history.back()"
+            class="btn btn-secondary"
+        >
+            Back
+        </a>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- Summary Cards -->
+    <!-- ============================= -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3 col-6">
+
+            <div class="result-stat">
+
+                <span>Votes Cast</span>
+
+                <strong id="totalVotes">0</strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 col-6">
+
+            <div class="result-stat">
+
+                <span>Eligible Voters</span>
+
+                <strong id="eligibleVoters">0</strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 col-6">
+
+            <div class="result-stat">
+
+                <span>Turnout</span>
+
+                <strong id="turnout">0%</strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 col-6">
+
+            <div class="result-stat">
+
+                <span>Candidates</span>
+
+                <strong id="candidateCount">0</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="row g-4 align-items-start">
+
+        <!-- ========================= -->
+        <!-- Winner Details -->
+        <!-- ========================= -->
+
+        <div class="col-lg-5">
+
+            <div class="winner-panel" id="winnerSection">
+
+                <p class="text-muted mb-0">
+                    Winner details will appear here once the result loads.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- Compact Chart -->
+        <!-- ========================= -->
+
+        <div class="col-lg-7">
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <h5 class="mb-0">
+                            Vote Distribution
+                        </h5>
+
+                        <span class="badge bg-light text-dark" id="resultStatus">
+                            -
+                        </span>
+
+                    </div>
+
+                    <div class="result-chart-wrap">
+
+                        <canvas id="resultChart"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- Candidate Standings -->
+    <!-- ============================= -->
+
+    <div class="card mt-4">
+
+        <div class="card-body">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+
+                <h5 class="mb-0">
+                    Candidate Standings
+                </h5>
+
+                <span class="text-muted small" id="tieNotice"></span>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Rank</th>
+
+                            <th>Candidate</th>
+
+                            <th>Party</th>
+
+                            <th>Votes</th>
+
+                            <th>Vote Share</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="resultTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/result_page.js') }}"></script>
+
+{% endblock %}

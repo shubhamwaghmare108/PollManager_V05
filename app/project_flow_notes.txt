@@ -1,0 +1,510 @@
+=====================================
+PROJECT FLOW NOTES
+=====================================
+
+This document explains the complete
+workflow of the Election System.
+
+Understanding workflow is VERY IMPORTANT
+for backend development.
+
+
+=====================================
+1. SYSTEM OVERVIEW
+=====================================
+
+The application has TWO roles:
+
+1. Admin
+2. Voter
+
+
+Admin manages elections.
+
+Voter participates in elections.
+
+
+=====================================
+2. MAIN WORKFLOW
+=====================================
+
+Admin Login
+    ↓
+Create Poll
+    ↓
+Add Parties
+    ↓
+Add Candidates
+    ↓
+Upload Voters CSV
+    ↓
+Start Poll
+    ↓
+Voters Login
+    ↓
+Cast Votes
+    ↓
+Stop Poll
+    ↓
+Declare Result
+    ↓
+View Results
+
+
+This is the COMPLETE lifecycle.
+
+
+=====================================
+3. ADMIN FLOW
+=====================================
+
+STEP 1:
+-------
+
+Admin logs in.
+
+Backend:
+--------
+
+✔ validate credentials
+✔ generate JWT token
+✔ return token
+
+
+=====================================
+STEP 2:
+-------
+
+Admin creates poll.
+
+Poll status:
+------------
+
+CREATED
+
+
+At this stage:
+---------------
+
+✔ no voting allowed
+✔ setup phase only
+
+
+=====================================
+STEP 3:
+-------
+
+Admin adds parties.
+
+Example:
+--------
+
+- Youth Party
+- Student Union
+
+
+IMPORTANT:
+----------
+
+Parties belong to ONE poll.
+
+
+=====================================
+STEP 4:
+-------
+
+Admin adds candidates.
+
+Each candidate:
+----------------
+
+✔ belongs to one poll
+✔ belongs to one party
+
+
+IMPORTANT:
+----------
+
+Candidate names unique per poll.
+
+
+=====================================
+STEP 5:
+-------
+
+Admin uploads voters CSV.
+
+
+FLOW:
+-----
+
+CSV
+ ↓
+validation
+ ↓
+create voters
+ ↓
+map to poll
+
+
+IMPORTANT:
+----------
+
+Uses:
+poll_voters
+
+
+This determines:
+WHO CAN VOTE.
+
+
+=====================================
+STEP 6:
+-------
+
+Admin starts poll.
+
+Status changes:
+----------------
+
+CREATED
+    ↓
+ACTIVE
+
+
+NOW:
+----
+
+✔ voting allowed
+✔ voters can participate
+
+
+=====================================
+4. VOTER FLOW
+=====================================
+
+STEP 1:
+-------
+
+Voter logs in.
+
+Backend:
+--------
+
+✔ validate credentials
+✔ generate voter JWT
+
+
+=====================================
+STEP 2:
+-------
+
+Voter views active polls.
+
+IMPORTANT:
+----------
+
+Only polls:
+------------
+
+✔ ACTIVE
+✔ voter assigned
+
+
+This is controlled using:
+-------------------------
+
+poll_voters
+
+
+=====================================
+STEP 3:
+-------
+
+Voter opens poll.
+
+Backend checks:
+----------------
+
+✔ poll exists
+✔ poll active
+✔ voter belongs to poll
+
+
+THEN:
+-----
+
+Candidates returned.
+
+
+=====================================
+STEP 4:
+-------
+
+Voter casts vote.
+
+MOST IMPORTANT FLOW
+=====================================
+
+Backend validates:
+------------------
+
+✔ poll active
+✔ voter assigned
+✔ voter not already voted
+✔ candidate belongs to poll
+
+
+THEN:
+-----
+
+INSERT vote
+UPDATE has_voted
+
+
+This is critical transactional logic.
+
+
+=====================================
+5. POLL CLOSING FLOW
+=====================================
+
+Admin stops poll.
+
+Status:
+--------
+
+ACTIVE
+    ↓
+CLOSED
+
+
+NOW:
+----
+
+✘ voting blocked
+
+
+=====================================
+6. RESULT DECLARATION FLOW
+=====================================
+
+Admin declares result.
+
+Current design:
+----------------
+
+result_declared = True
+
+
+NOW:
+----
+
+✔ results visible
+
+
+=====================================
+7. RESULT CALCULATION FLOW
+=====================================
+
+Backend:
+--------
+
+count votes per candidate
+
+
+QUERY LOGIC:
+------------
+
+GROUP BY candidate
+
+
+Current implementation:
+-----------------------
+
+simple count queries
+
+
+=====================================
+8. DUPLICATE PREVENTION FLOW
+=====================================
+
+Duplicate prevention exists at:
+
+1. Validation level
+2. Database level
+
+
+Examples:
+---------
+
+✔ duplicate party
+✔ duplicate candidate
+✔ duplicate voter mapping
+✔ duplicate voting
+
+
+VERY IMPORTANT.
+
+
+=====================================
+9. AUTHORIZATION FLOW
+=====================================
+
+JWT Token
+    ↓
+role claim
+    ↓
+decorator check
+
+
+Admin routes:
+--------------
+
+@admin_required
+
+
+Voter routes:
+--------------
+
+@voter_required
+
+
+=====================================
+10. ERROR HANDLING FLOW
+=====================================
+
+Service Layer
+    ↓
+raise custom exception
+    ↓
+global error handler
+    ↓
+JSON response
+
+
+VERY CLEAN architecture.
+
+
+=====================================
+11. FRONTEND FLOW
+=====================================
+
+Browser
+    ↓
+Template Route
+    ↓
+HTML Page
+    ↓
+JavaScript fetch()
+    ↓
+API Route
+    ↓
+JSON Response
+    ↓
+DOM Update
+
+
+This creates dynamic UI behavior.
+
+
+=====================================
+12. LOGGING FLOW
+=====================================
+
+Important actions logged:
+-------------------------
+
+✔ poll creation
+✔ candidate creation
+✔ voter upload
+✔ voting
+✔ errors
+
+
+Stored in:
+-----------
+
+app/logs/app.log
+
+
+=====================================
+13. PROJECT ARCHITECTURE FLOW
+=====================================
+
+ROUTES
+    ↓
+SERVICES
+    ↓
+MODELS
+    ↓
+DATABASE
+
+
+THIS IS VERY IMPORTANT.
+
+
+ROUTES:
+-------
+
+Handle request/response only.
+
+
+SERVICES:
+---------
+
+Business logic.
+
+
+MODELS:
+-------
+
+Database structure.
+
+
+=====================================
+14. MOST IMPORTANT DESIGN DECISION
+=====================================
+
+BEST DESIGN CHOICE:
+-------------------
+
+poll_voters table
+
+
+WHY IMPORTANT?
+---------------
+
+Enables:
+---------
+
+✔ multi-poll support
+✔ scalable architecture
+✔ proper normalization
+✔ eligibility mapping
+
+
+Without this:
+--------------
+
+system becomes messy quickly.
+
+
+=====================================
+15. FINAL SYSTEM QUALITY
+=====================================
+
+Current project demonstrates:
+
+✔ modular backend
+✔ relational design
+✔ authentication
+✔ authorization
+✔ workflow management
+✔ transactional thinking
+✔ normalized schema
+✔ frontend/backend separation
+✔ service-layer architecture
+
+This is strong intermediate-level
+backend engineering practice.

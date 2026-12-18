@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Super Admin
+{% endblock %}
+
+
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+    <div>
+
+        <h2 class="mb-1">
+            Super Admin
+        </h2>
+
+        <div class="text-muted">
+            Platform operations
+        </div>
+
+    </div>
+
+    <button
+        type="button"
+        class="btn btn-outline-danger"
+        id="superAdminLogoutBtn"
+    >
+        <i class="bi bi-box-arrow-right"></i>
+        Logout
+    </button>
+
+</div>
+
+
+<div class="row g-4 mb-4" id="superAdminStats"></div>
+
+
+<div class="row g-4">
+
+    <div class="col-lg-5">
+
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h5 class="card-title mb-3">
+                    New Organization
+                </h5>
+
+                <form id="organizationForm">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="organizationName"
+                            class="form-control"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Slug
+                        </label>
+
+                        <input
+                            type="text"
+                            id="organizationSlug"
+                            class="form-control"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="organizationEmail"
+                            class="form-control"
+                        >
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-dark"
+                    >
+                        <i class="bi bi-building-add"></i>
+                        Create
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-7">
+
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h5 class="card-title mb-3">
+                    Organizations
+                </h5>
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Name</th>
+
+                                <th>Plan</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="organizationTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="row g-4 mt-1">
+
+    <div class="col-lg-6">
+
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h5 class="card-title mb-3">
+                    Admins
+                </h5>
+
+                <div id="adminList"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-6">
+
+        <div class="card h-100">
+
+            <div class="card-body">
+
+                <h5 class="card-title mb-3">
+                    Subscriptions
+                </h5>
+
+                <div id="subscriptionList"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/super_admin_dashboard.js') }}"></script>
+
+{% endblock %}

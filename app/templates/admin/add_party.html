@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Add Party
+{% endblock %}
+
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card">
+
+            <div class="card-body p-4">
+
+                <!-- ========================= -->
+                <!-- Header -->
+                <!-- ========================= -->
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <h3>
+                        Add Party
+                    </h3>
+
+
+                    <a
+                        href="javascript:history.back()"
+                        class="btn btn-secondary"
+                    >
+                        Back
+                    </a>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- Add Party Form -->
+                <!-- ========================= -->
+
+                <form id="partyForm">
+
+                    <!-- Party Name -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Party Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="partyName"
+                            class="form-control"
+                            placeholder="Enter party name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Submit Button -->
+
+                    <div class="d-grid">
+
+                        <button
+                            type="submit"
+                            class="btn btn-dark"
+                        >
+                            Add Party
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/admin_add_party.js') }}"></script>
+
+{% endblock %}

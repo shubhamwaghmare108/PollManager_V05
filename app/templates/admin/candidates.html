@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Candidates
+{% endblock %}
+
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>
+        Candidates
+    </h2>
+
+
+    <div class="d-flex gap-2">
+
+        <a
+            id="addCandidateBtn"
+            class="btn btn-primary"
+        >
+            Add Candidate
+        </a>
+
+
+        <a
+            href="javascript:history.back()"
+            class="btn btn-secondary"
+        >
+            Back
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- Candidates Table -->
+<!-- ================================= -->
+
+<div class="card">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Candidate</th>
+
+                        <th>Party</th>
+
+                        <th>Manifesto</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="candidateTableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/admin_candidates.js') }}"></script>
+
+{% endblock %}

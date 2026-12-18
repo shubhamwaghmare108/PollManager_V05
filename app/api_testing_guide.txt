@@ -1,0 +1,334 @@
+=====================================
+API TESTING GUIDE
+=====================================
+
+This guide explains how to test the
+Election System APIs using:
+
+✔ Postman
+✔ Thunder Client
+✔ curl
+
+
+=====================================
+STEP 1 — START APPLICATION
+=====================================
+
+Run:
+
+python run.py
+
+
+Application starts on:
+
+http://127.0.0.1:5000
+
+
+=====================================
+STEP 2 — CREATE DATABASE TABLES
+=====================================
+
+Run:
+
+python create_tables.py
+
+
+=====================================
+STEP 3 — CREATE ADMIN USER
+=====================================
+
+Run:
+
+python scripts/create_admin.py
+
+
+=====================================
+STEP 4 — ADMIN LOGIN
+=====================================
+
+ENDPOINT:
+---------
+
+POST /auth/admin/login
+
+
+BODY:
+-----
+
+{
+    "username": "admin",
+    "password": "123456"
+}
+
+
+RESPONSE:
+---------
+
+{
+    "success": true,
+    "data": {
+        "token": "JWT_TOKEN"
+    }
+}
+
+
+COPY TOKEN.
+
+
+=====================================
+STEP 5 — AUTHORIZATION HEADER
+=====================================
+
+For protected routes:
+
+Authorization:
+Bearer YOUR_TOKEN
+
+
+VERY IMPORTANT.
+
+
+=====================================
+STEP 6 — CREATE POLL
+=====================================
+
+POST /admin/polls
+
+
+BODY:
+-----
+
+{
+    "title": "College Election",
+    "description": "2026 Student Election"
+}
+
+
+=====================================
+STEP 7 — ADD PARTY
+=====================================
+
+POST /admin/polls/1/parties
+
+
+BODY:
+-----
+
+{
+    "party_name": "Youth Party"
+}
+
+
+=====================================
+STEP 8 — ADD CANDIDATE
+=====================================
+
+POST /admin/polls/1/candidates
+
+
+BODY:
+-----
+
+{
+    "candidate_name": "Rahul Sharma",
+    "party_id": 1,
+    "manifesto": "Better campus facilities"
+}
+
+
+=====================================
+STEP 9 — UPLOAD CSV VOTERS
+=====================================
+
+POST /admin/polls/1/upload-voters
+
+
+BODY TYPE:
+----------
+
+form-data
+
+
+KEY:
+----
+
+file
+
+
+VALUE:
+------
+
+sample_voters.csv
+
+
+=====================================
+STEP 10 — START POLL
+=====================================
+
+POST /admin/polls/1/start
+
+
+=====================================
+STEP 11 — VOTER LOGIN
+=====================================
+
+POST /auth/voter/login
+
+
+BODY:
+-----
+
+{
+    "email": "rahul@gmail.com",
+    "password": "123456"
+}
+
+
+COPY VOTER TOKEN.
+
+
+=====================================
+STEP 12 — VIEW ACTIVE POLLS
+=====================================
+
+GET /voter/polls
+
+
+HEADER:
+-------
+
+Authorization:
+Bearer VOTER_TOKEN
+
+
+=====================================
+STEP 13 — VIEW CANDIDATES
+=====================================
+
+GET /voter/polls/1/candidates
+
+
+=====================================
+STEP 14 — CAST VOTE
+=====================================
+
+POST /voter/polls/1/vote
+
+
+BODY:
+-----
+
+{
+    "candidate_id": 1
+}
+
+
+IMPORTANT:
+----------
+
+Cannot vote twice.
+
+
+=====================================
+STEP 15 — STOP POLL
+=====================================
+
+POST /admin/polls/1/stop
+
+
+=====================================
+STEP 16 — DECLARE RESULT
+=====================================
+
+POST /admin/polls/1/declare-result
+
+
+=====================================
+STEP 17 — VIEW RESULTS
+=====================================
+
+ADMIN:
+------
+
+GET /admin/polls/1/results
+
+
+VOTER:
+------
+
+GET /voter/polls/1/results
+
+
+=====================================
+COMMON ERRORS
+=====================================
+
+401 Unauthorized
+----------------
+
+Missing JWT token.
+
+
+403 Forbidden
+-------------
+
+Wrong role.
+
+
+400 Validation Error
+--------------------
+
+Invalid input.
+
+
+404 Not Found
+-------------
+
+Invalid poll/candidate.
+
+
+=====================================
+IMPORTANT TESTING NOTES
+=====================================
+
+✔ Use correct role token
+✔ Poll must be ACTIVE to vote
+✔ Poll must be CLOSED before result declaration
+✔ Result must be declared before voter can see result
+✔ Candidate must belong to poll
+✔ Voter must belong to poll
+
+
+=====================================
+RECOMMENDED TEST FLOW
+=====================================
+
+Admin Login
+    ↓
+Create Poll
+    ↓
+Add Party
+    ↓
+Add Candidate
+    ↓
+Upload Voters
+    ↓
+Start Poll
+    ↓
+Voter Login
+    ↓
+Vote
+    ↓
+Stop Poll
+    ↓
+Declare Result
+    ↓
+View Results
+
+
+=====================================
+PROJECT STATUS
+=====================================
+
+Backend APIs are now mostly complete
+for the current architecture.

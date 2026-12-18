@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Admin Dashboard
+{% endblock %}
+
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>
+        Admin Dashboard
+    </h2>
+
+    <div class="d-flex gap-2">
+
+        <a
+            href="{{ url_for('pages.create_poll_page') }}"
+            class="btn btn-dark"
+        >
+            <i class="bi bi-plus-circle"></i>
+
+            Create Poll
+        </a>
+
+        <button
+            id="logoutBtn"
+            class="btn btn-danger"
+        >
+            <i class="bi bi-box-arrow-right"></i>
+
+            Logout
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- Dashboard Cards -->
+<!-- ================================= -->
+
+<div class="row g-4 mb-4">
+
+    <!-- Total Polls -->
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Total Polls
+                </h5>
+
+                <h2 id="totalPolls">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Active Polls -->
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Active Polls
+                </h5>
+
+                <h2 id="activePolls">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Closed Polls -->
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Closed Polls
+                </h5>
+
+                <h2 id="closedPolls">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- Polls Table -->
+<!-- ================================= -->
+
+<div class="card">
+
+    <div class="card-body">
+
+        <h5 class="mb-3">
+            Polls
+        </h5>
+
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Title</th>
+
+                        <th>Status</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="pollTableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,433 @@
+=====================================
+DATABASE DESIGN NOTES
+=====================================
+
+This document explains the database
+design decisions used in the
+Election System project.
+
+
+=====================================
+1. DATABASE TYPE
+=====================================
+
+Current Database:
+-----------------
+
+MySQL
+
+
+ORM:
+----
+
+SQLAlchemy
+
+
+WHY SQLALCHEMY?
+---------------
+
+✔ ORM abstraction
+✔ relationship management
+✔ cleaner queries
+✔ database portability
+✔ safer than raw SQL
+
+
+=====================================
+2. DATABASE DESIGN STYLE
+=====================================
+
+Current Design:
+---------------
+
+Relational OLTP Design
+
+
+FOCUS:
+------
+
+✔ normalization
+✔ transactional integrity
+✔ duplicate prevention
+✔ relationship consistency
+
+
+=====================================
+3. CORE TABLES
+=====================================
+
+Current Tables:
+---------------
+
+admins
+voters
+polls
+parties
+candidates
+poll_voters
+votes
+
+
+=====================================
+4. ADMIN TABLE
+=====================================
+
+Purpose:
+--------
+
+Stores administrators.
+
+
+IMPORTANT:
+----------
+
+Separate admin table from voters.
+
+
+WHY?
+----
+
+✔ cleaner role separation
+✔ simpler authentication
+✔ easier authorization
+
+
+=====================================
+5. VOTER TABLE
+=====================================
+
+Purpose:
+--------
+
+Stores global voter accounts.
+
+
+IMPORTANT DESIGN:
+-----------------
+
+Voters are NOT duplicated per poll.
+
+
+GOOD DESIGN:
+------------
+
+One voter account
+        ↓
+Many poll assignments
+
+
+This is achieved using:
+
+poll_voters
+
+
+=====================================
+6. POLLS TABLE
+=====================================
+
+Purpose:
+--------
+
+Stores election polls.
+
+
+STATUS FLOW:
+------------
+
+CREATED
+ACTIVE
+CLOSED
+
+
+Poll lifecycle is critical for
+workflow control.
+
+
+=====================================
+7. PARTY TABLE
+=====================================
+
+Purpose:
+--------
+
+Stores poll-specific parties.
+
+
+IMPORTANT:
+----------
+
+Party names unique per poll.
+
+
+Constraint:
+-----------
+
+UNIQUE(poll_id, party_name)
+
+
+=====================================
+8. CANDIDATE TABLE
+=====================================
+
+Purpose:
+--------
+
+Stores poll candidates.
+
+
+RELATIONSHIPS:
+--------------
+
+candidate
+    ↓
+party
+    ↓
+poll
+
+
+IMPORTANT:
+----------
+
+Candidate belongs to:
+- one poll
+- one party
+
+
+=====================================
+9. POLL_VOTERS TABLE
+=====================================
+
+MOST IMPORTANT TABLE
+=====================================
+
+Purpose:
+--------
+
+Maps voters to polls.
+
+
+THIS ENABLES:
+-------------
+
+✔ multi-poll support
+✔ poll eligibility
+✔ normalized design
+
+
+WITHOUT THIS TABLE:
+-------------------
+
+System becomes poorly scalable.
+
+
+FIELDS:
+-------
+
+poll_id
+voter_id
+has_voted
+
+
+IMPORTANT:
+----------
+
+has_voted prevents duplicate voting.
+
+
+=====================================
+10. VOTES TABLE
+=====================================
+
+Purpose:
+--------
+
+Stores actual votes.
+
+
+IMPORTANT CONSTRAINT:
+---------------------
+
+UNIQUE(poll_id, voter_id)
+
+
+THIS GUARANTEES:
+----------------
+
+One voter
+    ↓
+One vote per poll
+
+
+VERY IMPORTANT DATABASE RULE.
+
+
+=====================================
+11. NORMALIZATION LEVEL
+=====================================
+
+Current Design:
+---------------
+
+Mostly 3NF.
+
+
+GOOD:
+-----
+
+✔ minimal redundancy
+✔ clean relationships
+✔ scalable structure
+
+
+=====================================
+12. RELATIONSHIPS
+=====================================
+
+Admin
+  ↓
+Poll
+  ↓
+Party
+  ↓
+Candidate
+
+
+Poll
+  ↓
+PollVoter
+  ↓
+Voter
+
+
+Poll
+  ↓
+Vote
+  ↓
+Candidate
+
+
+=====================================
+13. WHY MANY-TO-MANY MAPPING?
+=====================================
+
+Problem:
+--------
+
+One voter may participate in:
+- many polls
+
+One poll contains:
+- many voters
+
+
+Solution:
+---------
+
+poll_voters mapping table
+
+
+Classic many-to-many relationship.
+
+
+=====================================
+14. INDEX RECOMMENDATIONS
+=====================================
+
+Add indexes on:
+---------------
+
+voters.email
+votes.poll_id
+votes.candidate_id
+poll_voters.poll_id
+
+
+IMPORTANT for performance.
+
+
+=====================================
+15. TRANSACTIONAL INTEGRITY
+=====================================
+
+Voting operation should be atomic.
+
+Example:
+--------
+
+INSERT vote
+UPDATE poll_voters.has_voted
+
+
+Both should succeed together.
+
+
+SQLAlchemy session helps manage this.
+
+
+=====================================
+16. DUPLICATE PREVENTION
+=====================================
+
+Implemented at TWO levels:
+--------------------------
+
+1. Application validation
+2. Database constraints
+
+
+VERY IMPORTANT DESIGN PRINCIPLE.
+
+
+=====================================
+17. FUTURE DATABASE IMPROVEMENTS
+=====================================
+
+Possible Improvements:
+----------------------
+
+✔ UUID primary keys
+✔ audit tables
+✔ soft deletes
+✔ timestamps everywhere
+✔ indexing optimization
+✔ partitioning
+✔ read replicas
+
+
+=====================================
+18. WHY THIS IS GOOD LEARNING DESIGN
+=====================================
+
+This project teaches:
+---------------------
+
+✔ normalization
+✔ relationships
+✔ constraints
+✔ transactional systems
+✔ OLTP workflow
+✔ authorization mapping
+✔ scalable schema thinking
+
+
+=====================================
+FINAL DATABASE QUALITY
+=====================================
+
+Current schema quality:
+-----------------------
+
+GOOD intermediate-level relational design.
+
+Strong points:
+--------------
+
+✔ normalized
+✔ scalable
+✔ multi-poll capable
+✔ duplicate-safe
+✔ relationship-driven
+✔ workflow-aware
+
+This is a strong portfolio-level
+backend database design.

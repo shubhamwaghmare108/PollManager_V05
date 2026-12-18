@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Poll Candidates
+{% endblock %}
+
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>
+        Candidates
+    </h2>
+
+
+    <a
+        href="{{ url_for('pages.voter_dashboard') }}"
+        class="btn btn-secondary"
+    >
+        Back
+    </a>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- Candidate Cards -->
+<!-- ================================= -->
+
+<div
+    class="row"
+    id="candidateContainer"
+>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/voter_candidates.js') }}"></script>
+
+{% endblock %}

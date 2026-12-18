@@ -1,0 +1,417 @@
+=====================================
+SECURITY NOTES
+=====================================
+
+This document explains:
+
+✔ current security implementation
+✔ security risks
+✔ future improvements
+
+
+=====================================
+1. PASSWORD HASHING
+=====================================
+
+CURRENT:
+--------
+
+Passwords are hashed using:
+
+werkzeug.security
+
+Functions:
+----------
+
+generate_password_hash()
+check_password_hash()
+
+
+GOOD:
+-----
+
+Passwords are NOT stored as plain text.
+
+
+=====================================
+2. JWT AUTHENTICATION
+=====================================
+
+CURRENT:
+--------
+
+Uses:
+
+Flask-JWT-Extended
+
+
+FEATURES:
+---------
+
+✔ admin token
+✔ voter token
+✔ role claims
+
+
+ROLE CLAIM EXAMPLE:
+-------------------
+
+{
+    "role": "ADMIN"
+}
+
+
+=====================================
+3. ROLE-BASED ACCESS CONTROL
+=====================================
+
+CURRENT:
+--------
+
+Decorators:
+-----------
+
+@admin_required
+@voter_required
+
+
+PURPOSE:
+--------
+
+Prevent unauthorized access.
+
+
+=====================================
+4. DUPLICATE VOTE PREVENTION
+=====================================
+
+CURRENT:
+--------
+
+Two-layer protection:
+
+1. Application validation
+2. Database unique constraint
+
+
+DATABASE CONSTRAINT:
+--------------------
+
+UNIQUE(poll_id, voter_id)
+
+
+VERY IMPORTANT SECURITY FEATURE.
+
+
+=====================================
+5. PASSWORD RISK IN CSV
+=====================================
+
+CURRENT:
+--------
+
+CSV contains raw passwords.
+
+
+RISK:
+-----
+
+Sensitive exposure.
+
+
+BETTER APPROACH:
+----------------
+
+✔ temporary passwords
+✔ random password generator
+✔ password reset flow
+
+
+=====================================
+6. LOCAL STORAGE JWT RISK
+=====================================
+
+CURRENT:
+--------
+
+JWT stored in:
+
+localStorage
+
+
+RISK:
+-----
+
+XSS vulnerability.
+
+
+BETTER:
+-------
+
+✔ HttpOnly cookies
+✔ secure cookies
+
+
+For learning project:
+acceptable.
+
+
+=====================================
+7. MISSING RATE LIMITING
+=====================================
+
+CURRENT:
+--------
+
+No brute-force protection.
+
+
+RISK:
+-----
+
+Repeated login attempts.
+
+
+FUTURE FIX:
+-----------
+
+Use:
+----
+
+Flask-Limiter
+
+
+=====================================
+8. MISSING ACCOUNT LOCKOUT
+=====================================
+
+CURRENT:
+--------
+
+Unlimited failed logins.
+
+
+BETTER:
+-------
+
+Lock account after:
+- 5 failed attempts
+
+
+=====================================
+9. CSRF PROTECTION
+=====================================
+
+CURRENT:
+--------
+
+No CSRF protection.
+
+
+IMPORTANT:
+----------
+
+Needed mainly for:
+- form authentication
+- session auth
+
+
+JWT APIs:
+acceptable.
+
+
+=====================================
+10. FILE UPLOAD SECURITY
+=====================================
+
+CURRENT:
+--------
+
+Only extension validation.
+
+
+RISKS:
+------
+
+✔ renamed malicious files
+✔ malformed CSV
+
+
+BETTER:
+-------
+
+✔ MIME validation
+✔ strict column validation
+✔ row sanitization
+
+
+=====================================
+11. INPUT VALIDATION
+=====================================
+
+CURRENT:
+--------
+
+Basic validation exists.
+
+Examples:
+---------
+
+✔ required fields
+✔ email validation
+✔ password length
+
+
+GOOD:
+-----
+
+Validation mainly in backend.
+
+
+=====================================
+12. SQL INJECTION
+=====================================
+
+CURRENT:
+--------
+
+Protected by:
+-------------
+
+SQLAlchemy ORM
+
+
+GOOD:
+-----
+
+Avoids raw SQL injection risk.
+
+
+=====================================
+13. AUTHORIZATION DESIGN
+=====================================
+
+IMPORTANT RULE:
+---------------
+
+Authentication:
+WHO ARE YOU?
+
+Authorization:
+WHAT CAN YOU ACCESS?
+
+
+Project correctly separates:
+----------------------------
+
+✔ admin routes
+✔ voter routes
+
+
+=====================================
+14. SESSION MANAGEMENT
+=====================================
+
+CURRENT:
+--------
+
+No logout invalidation.
+
+
+RISK:
+-----
+
+JWT remains valid until expiry.
+
+
+FUTURE IMPROVEMENT:
+-------------------
+
+✔ token blacklist
+✔ refresh tokens
+
+
+=====================================
+15. LOGGING
+=====================================
+
+CURRENT:
+--------
+
+Logs:
+-----
+
+✔ errors
+✔ admin actions
+✔ voting actions
+
+
+IMPORTANT:
+----------
+
+Never log:
+----------
+
+✘ passwords
+✘ tokens
+
+
+=====================================
+16. FUTURE SECURITY IMPROVEMENTS
+=====================================
+
+Recommended:
+------------
+
+✔ HTTPS
+✔ HttpOnly cookies
+✔ CSRF protection
+✔ rate limiting
+✔ refresh tokens
+✔ email verification
+✔ OTP
+✔ audit logging
+✔ security headers
+
+
+=====================================
+17. MOST IMPORTANT LESSON
+=====================================
+
+Security is:
+------------
+
+NOT one feature.
+
+It is:
+------
+
+✔ authentication
+✔ authorization
+✔ validation
+✔ database constraints
+✔ logging
+✔ secure storage
+✔ secure communication
+
+
+=====================================
+FINAL SECURITY STATUS
+=====================================
+
+For learning/intermediate project:
+
+Security quality is GOOD.
+
+Current architecture already includes:
+
+✔ hashed passwords
+✔ JWT auth
+✔ role protection
+✔ duplicate vote prevention
+✔ validation
+✔ ORM protection
+✔ logging
+
+Strong foundation for portfolio-level
+Flask backend development.

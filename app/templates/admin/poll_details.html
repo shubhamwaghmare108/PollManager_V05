@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Poll Details
+{% endblock %}
+
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2 id="pollTitle">
+        Poll Details
+    </h2>
+
+
+    <a
+    href="{{ url_for('pages.admin_dashboard') }}"
+    class="btn btn-secondary"
+    >
+    Back
+</a>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- Poll Information -->
+<!-- ================================= -->
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <h5>
+                    Status
+                </h5>
+
+                <p id="pollStatus">
+
+                </p>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <h5>
+                    Result Status
+                </h5>
+
+                <p id="resultStatus">
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <h5>
+            Description
+        </h5>
+
+        <p id="pollDescription">
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- Action Buttons -->
+<!-- ================================= -->
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+
+    <!-- Add Party -->
+
+    <a
+        id="addPartyBtn"
+        class="btn btn-dark"
+    >
+        <i class="bi bi-building"></i>
+
+        Add Party
+    </a>
+
+
+    <!-- Add Candidate -->
+
+    <a
+        id="addCandidateBtn"
+        class="btn btn-primary"
+    >
+        <i class="bi bi-person-plus"></i>
+
+        Add Candidate
+    </a>
+
+
+    <!-- View Candidates -->
+
+    <a
+        id="viewCandidatesBtn"
+        class="btn btn-outline-primary"
+    >
+        <i class="bi bi-people"></i>
+
+        Candidates
+    </a>
+
+
+    <!-- Upload Voters -->
+
+    <a
+        id="uploadVotersBtn"
+        class="btn btn-success"
+    >
+        <i class="bi bi-upload"></i>
+
+        Upload Voters
+    </a>
+
+
+    <!-- View Voters -->
+
+    <a
+        id="viewVotersBtn"
+        class="btn btn-outline-success"
+    >
+        <i class="bi bi-list"></i>
+
+        Voters
+    </a>
+
+
+    <!-- Start Poll -->
+
+    <button
+        id="startPollBtn"
+        class="btn btn-warning"
+    >
+        <i class="bi bi-play-fill"></i>
+
+        Start Poll
+    </button>
+
+
+    <!-- Stop Poll -->
+
+    <button
+        id="stopPollBtn"
+        class="btn btn-danger"
+    >
+        <i class="bi bi-stop-fill"></i>
+
+        Stop Poll
+    </button>
+
+
+    <!-- Declare Result -->
+
+    <button
+        id="declareResultBtn"
+        class="btn btn-info text-white"
+    >
+        <i class="bi bi-trophy"></i>
+
+        Declare Result
+    </button>
+
+
+    <!-- View Results -->
+
+    <a
+        id="viewResultBtn"
+        class="btn btn-secondary"
+    >
+        <i class="bi bi-bar-chart"></i>
+
+        Results
+    </a>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- Candidate Table -->
+<!-- ================================= -->
+
+<div class="card">
+
+    <div class="card-body">
+
+        <h5 class="mb-3">
+            Candidates
+        </h5>
+
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Candidate</th>
+
+                        <th>Party</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="candidateTableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/admin_poll_details.js') }}"></script>
+
+{% endblock %}
